@@ -80,3 +80,33 @@ with columns `record_id,prediction`. Its predictions were verified against
 
 Data findings, monitoring results and registry details are recorded in
 `reports/findings.yaml`. Recalculate them if the model or data changes.
+
+## Data validation
+
+```bash
+python -m src.mp229.validate_data
+```
+
+The canonical cleaner is `src/mp229/data_checks.py`. Training-specific
+corrections apply only to the original training data. Numeric imputation
+is fitted inside the model pipeline.
+
+## Prediction API
+
+```bash
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Interactive documentation: http://127.0.0.1:8000/docs
+
+GET /health returns service status. POST /predict accepts the eight
+booking-time fields. It rejects distance_km above 4500 and weight_kg
+below zero. The API loads `models/model.joblib`.
+
+## Holdout prediction without MLflow artifacts
+
+```bash
+python -m src.parcel.predict
+```
+
+This uses the committed champion pipeline without retraining.

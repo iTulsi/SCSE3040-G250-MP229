@@ -1,8 +1,9 @@
 from pathlib import Path
 from typing import Literal
+
 import joblib
-from fastapi import FastAPI, HTTPException
 import pandas as pd
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 MODEL_PATH = Path("models/model.joblib")

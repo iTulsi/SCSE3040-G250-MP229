@@ -6,3 +6,7 @@ __pycache__/
 models/*
 !models/model.joblib
 mlruns/
+data/train.csv
+data/later.csv
+data/holdout_features.csv
+data/processed/
