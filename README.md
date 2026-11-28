@@ -110,3 +110,33 @@ python -m src.parcel.predict
 ```
 
 This uses the committed champion pipeline without retraining.
+
+## Docker
+
+Start Docker Desktop, then build and run:
+
+```bash
+docker build -t mp229-api:1.0 .
+docker run -d --name mp229-api-check \
+  -p 127.0.0.1:8029:8000 mp229-api:1.0
+```
+
+API documentation: http://127.0.0.1:8029/docs
+Health endpoint: http://127.0.0.1:8029/health
+
+Local container verification passed for health, prediction agreement
+with the saved model, rejection of distance 4501 and weight -1, and
+acceptance of distance 4500 and weight 0.
+
+View logs and stop the verification container:
+
+```bash
+docker logs --tail 30 mp229-api-check
+docker stop mp229-api-check
+```
+
+To restart the existing verification container:
+
+```bash
+docker start mp229-api-check
+```
