@@ -140,3 +140,22 @@ To restart the existing verification container:
 ```bash
 docker start mp229-api-check
 ```
+
+## Structured prediction logging
+
+The API uses Python logging with a JSON formatter and a stdout handler.
+Each successful prediction emits one JSON line containing:
+
+- timestamp: Unix timestamp in seconds
+- level: INFO
+- event: prediction
+- delivery_days: the returned prediction
+
+Full request bodies and personal details are not logged. Health checks
+and requests rejected by validation do not emit prediction events.
+
+Tests cover JSON formatting, one event per successful prediction, and
+the absence of prediction events for health and invalid requests.
+The same behaviour was verified through the Docker container's stdout.
+
+Rebuild the image and recreate the container after API code changes.
