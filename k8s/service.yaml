@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mp229-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: mp229-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8000
